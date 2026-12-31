@@ -92,6 +92,24 @@ class VersionParserSpec extends Specification {
         '10.0-branch-dev1-LOCAL'       | '10.0.0.0-branch-dev1-LOCAL'   | VersionType.fourDigits
     }
 
+    def 'Only a full hyphen-delimited suffix is build metadata'() {
+        when:
+        Version version = VersionParser.parseVersion(versionStr)
+
+        then:
+        version.getBranchMetadata().toString() == branch
+        version.getBuildMetadata().toString() == build
+        version.toString() == versionStr
+
+        where:
+        versionStr                        | branch          | build
+        '1.0.0-feature_rc1'               | 'feature_rc1'   | ''
+        '1.0.0-feature_rc.1-SNAPSHOT'     | 'feature_rc.1'  | ''
+        '1.0.0-feature_rc1-dev.2-LOCAL'   | 'feature_rc1'   | 'dev.2'
+        '1.0.0-feature-rc1-rc1'           | 'feature-rc1'   | 'rc1'
+        '1.0.0-rc1'                       | ''              | 'rc1'
+    }
+
     def 'No leading zero'() {
         when:
         VersionParser parser = new VersionParser('01.0.0.0')
