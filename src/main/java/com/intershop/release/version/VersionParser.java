@@ -134,13 +134,10 @@ public class VersionParser {
                 }
             }
             if(! metadataStr.isEmpty()) {
-                Matcher buildInfoGroup = Pattern.compile("([A-Za-z]+\\.?[\\d]+$)").matcher(metadataStr);
+                Matcher buildInfoGroup = Pattern.compile("(?:^|-)([A-Za-z]+\\.?\\d+)$").matcher(metadataStr);
                 if (buildInfoGroup.find()) {
+                    parsedVersions[1] = metadataStr.substring(0, buildInfoGroup.start());
                     parsedVersions[2] = buildInfoGroup.group(1);
-                    String removeTail = buildInfoGroup.replaceAll("");
-                    if(removeTail != null && ! removeTail.isEmpty()) {
-                        parsedVersions[1] = metadataStr.replace("-" + parsedVersions[2], "");
-                    }
                 } else {
                     parsedVersions[1] = metadataStr;
                 }

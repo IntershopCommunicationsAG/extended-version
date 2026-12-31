@@ -14,6 +14,8 @@ This library provides a simple access to a version object. It is based on the Se
 ** Example: JIRA-4711
 * The extension is a combination of letters and numbers. It is allowed to separate letters and numbers by a point. The numbers must be located on the end of the string. +
 ** Examples: rc1, dev1, rc.1, dev.1
+* A hyphen separates a branch name from a build extension. Underscores are part of the branch name.
+** In `1.0.0-feature_rc1`, the branch is `feature_rc1`. In `1.0.0-feature_rc1-dev.2`, the same branch has build extension `dev.2`.
 
 This version object gives you the possibility to handle the different parts of a version (normal, branchdata, builddata).
 Furthermore it is possible to compare version objects. +
